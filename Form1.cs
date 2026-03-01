@@ -103,19 +103,7 @@ namespace MihomoLite
         {
             CoreLocalVersion = GetLocalCoreVersion();
 
-            // 获取以 Config- 开头且以 .js 结尾的文件名
-            string dynamicFileName = Directory.GetFiles(Path.Combine(DashboardFolderPath, @"assets"), "Config-*.js")
-                                               .Select(Path.GetFileName)
-                                               .FirstOrDefault();
-
-            if (dynamicFileName != null)
-            {
-                DashboardVersionFilePath = Path.Combine(DashboardFolderPath, @"assets", dynamicFileName);
-            }
-            else
-            {
-                MessageBox.Show("文件不存在: " + dynamicFileName, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            DashboardVersionFilePath = Path.Combine(DashboardFolderPath, "index.html");
 
             DashboardLocalVersion = GetLocalDashboardVersion(DashboardVersionFilePath);
         }
@@ -148,57 +136,22 @@ namespace MihomoLite
 
         private string GetLocalDashboardVersion(string filePath)
         {
-            // 检查文件是否存在
             if (!File.Exists(filePath))
-            {
-                MessageBox.Show("文件不存在: " + filePath, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return "NULL";
-            }
 
-            string[] lines;
             try
             {
-                // 按行读取文件内容
-                lines = File.ReadAllLines(filePath);
+                string html = File.ReadAllText(filePath);
+
+                var match = Regex.Match(html,
+                    @"appVersion\s*:\s*""([^""]+)""");
+
+                return match.Success ? match.Groups[1].Value : "NULL";
             }
-            catch (Exception ex)
+            catch
             {
-                MessageBox.Show("读取文件时发生错误: " + ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return "NULL";
             }
-
-            // 遍历每一行查找符合条件的版本号
-            foreach (string line in lines)
-            {
-                // 查找引号位置
-                int startIndex = line.IndexOf('`');
-                while (startIndex != -1)
-                {
-                    // 查找当前引号后的下一个引号
-                    int endIndex = line.IndexOf('`', startIndex + 1);
-                    if (endIndex == -1)
-                        break;
-
-                    // 提取两个引号之间的内容
-                    string content = line.Substring(startIndex + 1, endIndex - startIndex - 1);
-
-                    // 检查内容是否符合版本号格式（包含v和.，且v在开头）
-                    if (content.StartsWith("v") && content.Contains("."))
-                    {
-                        // 简单验证是否为数字版本（v+数字+.+数字...）
-                        if (System.Text.RegularExpressions.Regex.IsMatch(content, @"^v\d+(\.\d+)+$"))
-                        {
-                            return content; // 找到符合条件的版本号直接返回
-                        }
-                    }
-
-                    // 继续查找该行后续的引号
-                    startIndex = line.IndexOf('`', endIndex + 1);
-                }
-            }
-
-            // 未找到符合条件的版本号
-            return "NULL";
         }
 
         private async Task<string> GetLatestVersion(string owner, string repo)
