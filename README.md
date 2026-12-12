@@ -28,69 +28,30 @@ MihomoTray 是一个基于 C# 开发的轻量级 Windows 托盘程序，用于�
 ---
 
 ## 使用方法
+### 1. 下载并解压
 
-### 1. 配置 Mihomo
+从 Releases 下载最新版本后解压。
+
+目录结构示例：
+
+```text
+release20261212/
+└── MihomoTray/
+    ├── MihomoTray.exe
+    ├── config.yaml
+    ├── providers/
+    └── ui/
+```
+
+---
+
+### 2. 配置 Mihomo
 
 编辑程序目录中的：
 
 ```yaml
 config.yaml
 ```
-
-按照 Mihomo 官方配置格式进行设置。
-
----
-
-### 2. 启动程序
-
-运行：
-
-```text
-MihomoTray.exe
-```
-
-程序启动后将自动驻留在系统托盘。
-
----
-
-### 3. 管理 Mihomo
-
-右键托盘图标：
-
-- 启动 Mihomo
-- 停止 Mihomo
-- 打开 Dashboard
-- 更新组件
-- 退出程序
-
----
-
-## Dashboard
-
-程序默认调用与更新 MetaCubeXD，并提供一键打开控制面板功能。
-
-无需额外下载或部署 Dashboard。
-
----
-
-## 项目定位
-
-MihomoTray 并不是一个功能繁杂的代理客户端。
-
-它专注于一件事：
-
-> 让 Mihomo 在 Windows 上运行得更简单。
-
-用户维护自己的 `config.yaml`，程序负责 Mihomo 的运行与托盘管理。
-
----
-
-## 系统要求
-
-- Windows 10
-- Windows 11
-
----
 
 ## 📄 配置模板
 
@@ -102,13 +63,10 @@ Release 中提供了一份经过长期自用和持续优化的 `config.yaml` 配
 - 默认启用 TUN 模式
 - 优化 DNS 解析策略
 - 使用 GeoSite / GeoIP 规则集管理
-- 适合作为个人长期维护的基础配置
+- 适合作为个人长期使用的基础配置
 
-对于大多数用户，只需根据自己的实际情况修改节点、订阅及规则即可开始使用。
 
-> 模板仅作为参考配置，不保证适用于所有网络环境，请根据自身需求进行调整。
-
-以下配置片段仅用于说明模板中需要修改的关键位置，并非完整配置文件。
+以下配置片段为模板中必须修改的位置，并非完整配置文件。
 
 <details>
 <summary><strong>查看模板需要修改的配置项</strong></summary>
@@ -198,6 +156,62 @@ rules:
 </details>
 
 ---
+
+### 3. 启动程序
+
+运行：
+
+```text
+MihomoTray.exe
+```
+
+程序启动后将自动驻留在系统托盘。
+
+---
+
+### 4. 管理 Mihomo
+
+右键托盘图标：
+
+- 启动 Mihomo
+- 停止 Mihomo
+- 打开 Dashboard
+- 更新组件
+- 退出程序
+
+---
+
+## Dashboard
+
+程序默认使用 MetaCubeXD，可通过托盘菜单一键打开控制面板。
+
+无需额外下载或部署 Dashboard。
+
+---
+
+## 项目定位
+
+MihomoTray 并不是一个功能繁杂的代理客户端。
+
+它专注于一件事：
+
+> 让 Mihomo 在 Windows 上运行得更简单。
+
+用户维护自己的 `config.yaml`，程序负责 Mihomo 的运行与托盘管理。
+
+---
+
+## 系统要求
+
+- Windows 10
+- Windows 11
+
+---
+
+
+## 致谢
+
+- MetaCubeXD
 
 ## License
 
