@@ -272,6 +272,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="release20261212\MihomoTray\config.yaml" />
     <None Include="release20261212\MihomoTray\country.mmdb" />
     <None Include="release20261212\MihomoTray\GeoIP.dat" />
     <None Include="release20261212\MihomoTray\GeoSite.dat" />

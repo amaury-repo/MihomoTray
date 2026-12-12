@@ -1,0 +1,386 @@
+allow-lan: true # 允许局域网连接
+bind-address: "*" # 绑定 IP 地址，仅作用于 allow-lan 为 true，'*'表示所有地址
+skip-auth-prefixes: # 设置跳过验证的 IP 段
+  - 127.0.0.1/8
+  - ::1/128
+lan-allowed-ips: # 允许连接的 IP 地址段，仅作用于 allow-lan 为 true, 默认值为 0.0.0.0/0 和::/0
+  - 0.0.0.0/0
+  - ::/0
+mode: rule
+# 自定义 geodata url
+geox-url:
+  geoip: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat
+  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb
+
+geo-auto-update: true  # 是否自动更新 geodata
+geo-update-interval: 24 # 更新间隔，单位：小时
+log-level: silent # 日志等级 silent/error/warning/info/debug
+ipv6: false # 开启 IPv6 总开关，关闭阻断所有 IPv6 链接和屏蔽 DNS 请求 AAAA 记录
+external-controller: 0.0.0.0:9090 # RESTful API 监听地址
+tcp-concurrent: true # TCP 并发连接所有 IP, 将使用最快握手的 TCP
+# 配置 WEB UI 目录，使用 http://{{external-controller}}/ui 访问
+external-ui: ./ui
+# 目前支持下载zip,tgz格式的压缩包
+external-ui-url: "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip"
+# TCP keep alive interval
+keep-alive-idle: 15
+keep-alive-interval: 15
+
+profile: # 存储 select 选择记录
+  store-selected: true
+
+  # 持久化 fake-ip
+  store-fake-ip: true
+
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+    - 0.0.0.0:53 # 需要劫持的 DNS
+  auto-detect-interface: true # 自动识别出口网卡
+  auto-route: true # 配置路由表
+  auto-redirect: true # 自动配置 iptables 以重定向 TCP 连接。仅支持 Linux。带有 auto-redirect 的 auto-route 现在可以在路由器上按预期工作，无需干预。
+
+# DNS 配置
+dns:
+  cache-algorithm: arc
+  enable: true
+  prefer-h3: false # 是否开启 DoH 支持 HTTP/3，将并发尝试
+  listen: 0.0.0.0:53 # 开启 DNS 服务器监听
+  default-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
+  enhanced-mode: fake-ip # or redir-host
+  fake-ip-range: 198.18.0.1/16 # fake-ip 池设置
+  # 配置不使用 fake-ip 的域名
+  fake-ip-filter:
+    # LAN & Router
+    - '*.lan'
+    - '*.localdomain'
+    - '*.example'
+    - '*.invalid'
+    - '*.localhost'
+    - '*.test'
+    - '*.local'
+    - '*.home.arpa'
+    - '*.direct'
+    - 'heartbeat.belkin.com'
+    - '*.linksys.com'
+    - '*.linksyssmartwifi.com'
+    - '*.router.asus.com'
+    # NTP
+    - 'time.*.com'
+    - 'time.*.gov'
+    - 'time.*.edu.cn'
+    - 'time.*.apple.com'
+    - 'time-ios.apple.com'
+    - 'time1.*.com'
+    - 'time2.*.com'
+    - 'time3.*.com'
+    - 'time4.*.com'
+    - 'time5.*.com'
+    - 'time6.*.com'
+    - 'time7.*.com'
+    - 'ntp.*.com'
+    - 'ntp1.*.com'
+    - 'ntp2.*.com'
+    - 'ntp3.*.com'
+    - 'ntp4.*.com'
+    - 'ntp5.*.com'
+    - 'ntp6.*.com'
+    - 'ntp7.*.com'
+    - '*.time.edu.cn'
+    - '*.ntp.org.cn'
+    - '*.pool.ntp.org'
+    - 'time1.cloud.tencent.com'
+    # 网易云音乐
+    - 'music.163.com'
+    - '*.music.163.com'
+    - '*.126.net'
+    # 百度音乐
+    - 'musicapi.taihe.com'
+    - 'music.taihe.com'
+    # 酷狗音乐
+    - 'songsearch.kugou.com'
+    - 'trackercdn.kugou.com'
+    # 酷我音乐
+    - '*.kuwo.cn'
+    # JOOX音乐
+    - 'api-jooxtt.sanook.com'
+    - 'api.joox.com'
+    - 'joox.com'
+    # QQ音乐
+    - 'y.qq.com'
+    - '*.y.qq.com'
+    - 'streamoc.music.tc.qq.com'
+    - 'mobileoc.music.tc.qq.com'
+    - 'isure.stream.qqmusic.qq.com'
+    - 'dl.stream.qqmusic.qq.com'
+    - 'aqqmusic.tc.qq.com'
+    - 'amobile.music.tc.qq.com'
+    # 虾米音乐
+    - '*.xiami.com'
+    # 咪咕音乐
+    - '*.music.migu.cn'
+    - 'music.migu.cn'
+    # win10本地连接检测
+    - '*.msftconnecttest.com'
+    - '*.msftncsi.com'
+    # QQ登录 & 微信登录
+    - 'localhost.ptlogin2.qq.com'
+    - 'localhost.sec.qq.com'
+    - 'localhost.*.weixin.qq.com'
+    - '*.kk-rays.com'
+    # Game (Steam, Switch, Xbox, Blizzard)
+    - '*.steamcontent.com'
+    - '*.srv.nintendo.net'
+    - '*.n.n.srv.nintendo.net'
+    - '*.cdn.nintendo.net'
+    - 'xbox.*.*.microsoft.com'
+    - '*.*.xboxlive.com'
+    - 'xbox.*.microsoft.com'
+    - 'xnotify.xboxlive.com'
+    - '*.battle.net'
+    - '*.battlenet.com.cn'
+    - '*.wotgame.cn'
+    - '*.wggames.cn'
+    - '*.wowsgame.cn'
+    - '*.wargaming.net'
+    - '*.gcloudcs.com'
+    - '*.gcloudsdk.com'
+    # Golang
+    - 'proxy.golang.org'
+    # STUN & DDNS
+    - '*.stun.*.*'
+    - '*.stun.*.*.*'
+    - '*.stun.*.*.*.*'
+    - '*.stun.*.*.*.*.*'
+    - '*.dynv6.net'
+    # Apple Software Update Service
+    - 'mesu.apple.com'
+    - 'swscan.apple.com'
+    - 'swquery.apple.com'
+    - 'swdownload.apple.com'
+    - 'swcdn.apple.com'
+    - 'swdist.apple.com'
+    # Google
+    - 'lens.l.google.com'
+    - 'na.b.g-tun.com'
+    # FinalFantasy XIV
+    - '*.square-enix.com'
+    - '*.finalfantasyxiv.com'
+    - '*.ffxiv.com'
+    - '*.ff14.sdo.com'
+    - 'ff.dorado.sdo.com'
+    # Bilibili
+    - '*.mcdn.bilivideo.cn'
+    # Disney Plus
+    - '*.media.dssott.com'
+    # shark007 Codecs
+    - 'shark007.net'
+    # Xiaomi & Mijia
+    - '*.market.xiaomi.com'
+    # 招商银行
+    - '*.cmbchina.com'
+    - '*.cmbimg.com'
+    # AdGuard
+    - 'adguardteam.github.io'
+    - 'adrules.top'
+    - 'anti-ad.net'
+    - 'local.adguard.org'
+    - 'static.adtidy.org'
+    # 迅雷
+    - '*.sandai.net'
+    - '*.n0808.com'
+    # T-mobile / Ultra Mobile / Wifi Calling
+    - '*.3gppnetwork.org'
+    - '*.pub.3gppnetwork.org'
+    # UU Plugin
+    - '*.uu.163.com'
+    - 'ps.res.netease.com'
+    # 向日葵远程控制
+    - '*.oray.com'
+    - '*.orayimg.com'
+
+  # 配置fake-ip-filter的匹配模式，默认为blacklist，即如果匹配成功不返回fake-ip
+  # 可设置为whitelist，即只有匹配成功才返回fake-ip
+  # 也可配置为rule，规则模式语法见fake-ip-filter说明
+  fake-ip-filter-mode: blacklist
+  # 配置fakeip查询返回的TTL，非必要情况下请勿修改
+  fake-ip-ttl: 1
+
+  # 配置后面的nameserver、fallback和nameserver-policy向dns服务器的连接过程是否遵守遵守rules规则
+  # 如果为false（默认值）则这三部分的dns服务器在未特别指定的情况下会直连
+  # 如果为true，将会按照rules的规则匹配链接方式（走代理或直连），如果有特别指定则任然以指定值为准
+  # 仅当proxy-server-nameserver非空时可以开启此选项, 强烈不建议和prefer-h3一起使用
+  # 此外，这三者配置中的dns服务器如果出现域名会采用default-nameserver配置项解析，也请确保正确配置default-nameserver
+  respect-rules: true
+
+  # DNS 主要域名配置
+  # 支持 UDP，TCP，DoT，DoH，DoQ
+  # 这部分为主要 DNS 配置，影响所有直连，确保使用对大陆解析精准的 DNS
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+
+  # 专用于节点域名解析的 DNS 服务器，非必要配置项，如果不填则遵循nameserver-policy、nameserver和fallback的配置
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
+
+  # 配置查询域名使用的 DNS 服务器
+  nameserver-policy:
+    "rule-set:amauryDIRECT":
+      - 223.5.5.5
+      - 223.6.6.6
+    "geosite:private,category-ads-all,microsoft@cn,win-update,bing@cn,msn@cn,azure@cn,aws@cn,apple@cn,apple-update,itunes@cn,icloud@cn,apple-music@cn,apple-podcasts@cn,akamai@cn,steam@cn,tesla@cn,category-games@cn,category-cdn-cn@cn,geolocation-cn@cn,category-ntp,cn":
+      - 223.5.5.5
+      - 223.6.6.6
+
+# 按照你的VPS节点进行填写
+proxies:
+  - {name: 'vps-vless'}
+  - {name: 'vps-hy2'}
+
+proxy-groups:
+  # url-test 将按照 url 测试结果使用延迟最低节点
+  # fallback 将按照 url 测试结果按照节点顺序选择
+  # load-balance 将按照算法随机选择节点
+  # select 用户自行选择节点
+# 主代理选择, 自行选择走VPS节点/机场
+  - name: PROXY
+    type: select
+    proxies:
+      - VPS
+      - AirportTW
+      - AirportHK
+
+# VPS节点组
+  - name: VPS
+    type: select
+    proxies:
+      - "vps-vless"
+      - "vps-hy2"
+
+# 机场节点组, 可自行使用正则进行机场节点的筛选, 也可以聚合几个机场
+  - name: AirportTW
+    type: select
+    use:
+      - Airport1
+      - Airport2
+    filter: "(?i)(tw)"
+
+  - name: AirportHK
+    type: select
+    use:
+      - Airport1
+      - Airport2
+    filter: "(?i)(hk)"
+
+# 机场订阅, 填入订阅地址到url, 自定义保存的文件名
+proxy-providers:
+  Airport1:
+    type: http
+    url: https://
+    interval: 3600
+    path: ./providers/Airport1.yaml
+    health-check:
+      enable: true
+      interval: 300
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: 204
+
+  Airport2:
+    type: http
+    url: https://
+    interval: 3600
+    path: ./providers/Airport2.yaml
+    health-check:
+      enable: true
+      interval: 300
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: 204
+
+rule-providers:
+  amauryDIRECT:
+    behavior: domain
+    interval: 86400
+    path: ./providers/amauryDIRECT.yaml
+    type: http
+    url: https://raw.githubusercontent.com/amaury-repo/rules/refs/heads/main/amauryDIRECT.yaml
+  amauryPROXY:
+    behavior: domain
+    interval: 86400
+    path: ./providers/amauryPROXY.yaml
+    type: http
+    url: https://raw.githubusercontent.com/amaury-repo/rules/refs/heads/main/amauryPROXY.yaml
+
+rules:
+  # VPS
+  - IP-CIDR,xxx/32,DIRECT,no-resolve
+
+  # private
+  - GEOIP,private,DIRECT,no-resolve
+  - GEOSITE,private,DIRECT
+
+  # 自定义分流
+  - RULE-SET,amauryPROXY,PROXY
+  - RULE-SET,amauryDIRECT,DIRECT
+
+  # 广告
+  - GEOSITE,category-ads-all,DIRECT
+
+  # 直连 site
+  - GEOSITE,microsoft@cn,DIRECT
+  - GEOSITE,win-update,DIRECT
+  - GEOSITE,bing@cn,DIRECT
+  - GEOSITE,msn@cn,DIRECT
+  - GEOSITE,azure@cn,DIRECT
+  - GEOSITE,aws@cn,DIRECT
+  - GEOSITE,apple@cn,DIRECT
+  - GEOSITE,apple-update,DIRECT
+  - GEOSITE,itunes@cn,DIRECT
+  - GEOSITE,icloud@cn,DIRECT
+  - GEOSITE,apple-music@cn,DIRECT
+  - GEOSITE,apple-podcasts@cn,DIRECT
+  - GEOSITE,akamai@cn,DIRECT
+  - GEOSITE,steam@cn,DIRECT
+  - GEOSITE,tesla@cn,DIRECT
+  - GEOSITE,category-games@cn,DIRECT
+  - GEOSITE,category-cdn-cn@cn,DIRECT
+  - GEOSITE,geolocation-cn@cn,DIRECT
+  - GEOSITE,category-ntp,DIRECT
+  - GEOSITE,cn,DIRECT
+
+  # 代理 site
+  - GEOSITE,cloudflare,PROXY
+  - GEOSITE,disney,PROXY
+  - GEOSITE,facebook,PROXY
+  - GEOSITE,github,PROXY
+  - GEOSITE,google,PROXY
+  - GEOSITE,netflix,PROXY
+  - GEOSITE,openai,PROXY
+  - GEOSITE,playstation,PROXY
+  - GEOSITE,telegram,PROXY
+  - GEOSITE,twitter,PROXY
+  - GEOSITE,youtube,PROXY
+  - GEOSITE,category-scholar-!cn,PROXY
+  - GEOSITE,geolocation-!cn,PROXY
+
+  # 代理 ip
+  - GEOIP,cloudflare,PROXY,no-resolve
+  - GEOIP,cloudfront,PROXY,no-resolve
+  - GEOIP,facebook,PROXY,no-resolve
+  - GEOIP,fastly,PROXY,no-resolve
+  - GEOIP,google,PROXY,no-resolve
+  - GEOIP,netflix,PROXY,no-resolve
+  - GEOIP,telegram,PROXY,no-resolve
+  - GEOIP,tor,PROXY,no-resolve
+  - GEOIP,twitter,PROXY,no-resolve
+
+  # China
+  - GEOIP,cn,DIRECT
+
+  # Final
+  - MATCH,PROXY
