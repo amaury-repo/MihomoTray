@@ -1,4 +1,4 @@
-namespace MihomoLite
+namespace MihomoTray
 {
     // 全局命名/配置的唯一来源：核心进程名、安装文件名、GitHub 资产名前缀、 面板端口、面板目录名集中于此。上游若改命名规则，只需改 CoreBaseName 一行，
     // 全项目（MihomoProcessManager / UpdateService / TrayApplicationContext / GitHubReleaseService）自动保持一致，杜绝多处硬编码漏改。

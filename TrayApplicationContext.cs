@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace MihomoLite
+namespace MihomoTray
 {
     // 托盘应用主逻辑：菜单、状态显示、启停/更新的并发控制与退出清理。
     internal sealed class TrayApplicationContext : ApplicationContext
@@ -40,7 +40,7 @@ namespace MihomoLite
             _updates = new UpdateService(_baseDirectory, _process, _releases);
 
             _menu = new ContextMenuStrip();
-            _menu.Items.Add("Mihomo Lite", null, async (s, e) => await ShowStatusAsync(true));
+            _menu.Items.Add("MihomoTray", null, async (s, e) => await ShowStatusAsync(true));
             _menu.Items.Add(new ToolStripSeparator());
             _menu.Items.Add("Start Mihomo", null, async (s, e) => await RunOperationAsync(StartAsync));
             _menu.Items.Add("Stop Mihomo", null, async (s, e) => await RunOperationAsync(StopAsync));
@@ -52,7 +52,7 @@ namespace MihomoLite
 
             _tray = new NotifyIcon
             {
-                Text = "Mihomo Lite",
+                Text = "MihomoTray",
                 Icon = LoadIcon(),
                 ContextMenuStrip = _menu,
                 Visible = true
@@ -72,7 +72,7 @@ namespace MihomoLite
         private static Icon LoadIcon()
         {
             Stream stream = Assembly.GetExecutingAssembly()
-                .GetManifestResourceStream("MihomoLite.icon.ico");
+                .GetManifestResourceStream("MihomoTray.icon.ico");
             if (stream == null)
                 return SystemIcons.Application;
             using (stream)
@@ -113,7 +113,7 @@ namespace MihomoLite
             // WaitAsync(0)：拿不到锁说明已有操作在跑，直接提示，不排队。
             if (!await _operationLock.WaitAsync(0))
             {
-                Notify("Mihomo Lite", "Another operation is already running.");
+                Notify("MihomoTray", "Another operation is already running.");
                 return;
             }
             if (_exiting)

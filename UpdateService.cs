@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace MihomoLite
+namespace MihomoTray
 {
     // 更新结果摘要（供托盘提示展示）。
     internal sealed class UpdateSummary

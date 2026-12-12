@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace MihomoLite
+namespace MihomoTray
 {
     // 负责 Mihomo 核心进程的生命周期：启动、停止、查活、读本地版本。
     //

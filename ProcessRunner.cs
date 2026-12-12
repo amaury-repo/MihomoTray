@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 
-namespace MihomoLite
+namespace MihomoTray
 {
     // 外部进程一次执行的结果封装。
     internal sealed class ProcessResult

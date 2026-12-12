@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace MihomoLite
+namespace MihomoTray
 {
     // 程序入口：负责提权与单实例控制，真正的托盘逻辑在 TrayApplicationContext。
     internal static class Program
@@ -33,14 +33,14 @@ namespace MihomoLite
                     // NativeErrorCode 1223 = 用户在 UAC 弹窗点了"取消"，属正常放弃，不提示。
                     if (ex.NativeErrorCode != 1223)
                         MessageBox.Show("Administrator elevation failed: " + ex.Message,
-                            "Mihomo Lite", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            "MihomoTray", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 return;
             }
 
             // 单实例锁：已有实例在运行时直接退出，避免多托盘/端口冲突。
             bool created;
-            using (var mutex = new Mutex(true, @"Local\MihomoLite", out created))
+            using (var mutex = new Mutex(true, @"Local\MihomoTray", out created))
             {
                 if (!created)
                     return;
@@ -66,9 +66,7 @@ namespace MihomoLite
             return string.Join(" ", args.Select(QuoteArgument));
         }
 
-        // 符合 Windows 命令行解析规则的参数转义：
-        // 引号前的反斜杠需成倍、内部引号需转义、结尾反斜杠需翻倍，
-        // 否则重启后参数会被错误拆分。
+        // 符合 Windows 命令行解析规则的参数转义： 引号前的反斜杠需成倍、内部引号需转义、结尾反斜杠需翻倍， 否则重启后参数会被错误拆分。
         private static string QuoteArgument(string value)
         {
             var result = new StringBuilder();
