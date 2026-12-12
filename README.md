@@ -48,11 +48,7 @@ release20261212/
 
 ### 2. 配置 Mihomo
 
-编辑程序目录中的：
-
-```yaml
-config.yaml
-```
+编辑程序目录中的 `config.yaml`。
 
 ## 📄 配置模板
 
