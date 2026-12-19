@@ -320,6 +320,9 @@ rules:
   # VPS
   - IP-CIDR,xxx/32,DIRECT,no-resolve
 
+  # QUIC
+  - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((GEOIP,CN)))),REJECT  
+  
   # private
   - GEOIP,private,DIRECT,no-resolve
   - GEOSITE,private,DIRECT
