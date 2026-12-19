@@ -317,12 +317,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/amaury-repo/rules/refs/heads/main/amauryPROXY.yaml
 
 rules:
-  # VPS
-  - IP-CIDR,xxx/32,DIRECT,no-resolve
-
-  # QUIC
-  - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((GEOIP,CN)))),REJECT  
-  
   # private
   - GEOIP,private,DIRECT,no-resolve
   - GEOSITE,private,DIRECT
@@ -355,6 +349,9 @@ rules:
   - GEOSITE,geolocation-cn@cn,DIRECT
   - GEOSITE,category-ntp,DIRECT
   - GEOSITE,cn,DIRECT
+
+  # QUIC
+  - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((GEOIP,CN)))),REJECT  
 
   # 代理 site
   - GEOSITE,cloudflare,PROXY
