@@ -141,10 +141,6 @@ proxy-providers:
 # ===== 自定义规则 =====
 # 默认使用PROXY主代理, 可自行根据需要修改为其他节点组
 rules:
-  # 替换为你的 VPS 公网 IP
-  # 防止代理自身进入代理循环
-  - IP-CIDR,xxx.xxx.xxx.xxx/32,DIRECT,no-resolve
-
   # 广告规则
   # 默认直连，可根据需求修改为 REJECT
   - GEOSITE,category-ads-all,DIRECT
