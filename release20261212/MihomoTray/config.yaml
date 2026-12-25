@@ -361,13 +361,13 @@ rule-providers:
   amauryDIRECT:
     behavior: domain
     interval: 86400
-    path: ./providers/amauryDIRECT.yaml
+    path: ./providers/amaury/DIRECT.yaml
     type: http
     url: https://raw.githubusercontent.com/amaury-repo/rules/refs/heads/main/amauryDIRECT.yaml
   amauryPROXY:
     behavior: domain
     interval: 86400
-    path: ./providers/amauryPROXY.yaml
+    path: ./providers/amaury/PROXY.yaml
     type: http
     url: https://raw.githubusercontent.com/amaury-repo/rules/refs/heads/main/amauryPROXY.yaml
   geosite-private:
@@ -706,7 +706,6 @@ rules:
   - RULE-SET,geosite-category-ads-all,DIRECT
 
   # 直连 site
-  - RULE-SET,geosite-category-ads-all,DIRECT
   - RULE-SET,geosite-microsoft@cn,DIRECT
   - RULE-SET,geosite-win-update,DIRECT
   - RULE-SET,geosite-bing@cn,DIRECT
